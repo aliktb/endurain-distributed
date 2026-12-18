@@ -1,0 +1,25 @@
+name: Build Endurain distributed image
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Upstream Endurain release tag
+        required: true
+        default: v0.21.2
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Endurain release
+        uses: actions/checkout@v7
+        with:
+          repository: endurain-project/endurain
+          ref: refs/tags/${{ inputs.version }}
+          path: upstream
+          persist-credentials: false
