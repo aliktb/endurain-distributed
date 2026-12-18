@@ -1,4 +1,4 @@
-name: Build Endurain distributed image
+name: Publish Endurain distributed image
 
 on:
   workflow_dispatch:
@@ -11,10 +11,10 @@ on:
 
 permissions:
   contents: read
-  packages: read
+  packages: write
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - name: Check out Endurain release
@@ -35,10 +35,14 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build the distributed image
+      - name: Build and publish the distributed image
         uses: docker/build-push-action@v7
         with:
           context: ./upstream
           file: ./upstream/docker/Dockerfile
           platforms: linux/amd64
           build-args: PYTHON_EXTRAS=distributed
+          push: true
+          tags: ghcr.io/aliktb/endurain:${{ inputs.version }}-distributed
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
