@@ -23,3 +23,6 @@ jobs:
           ref: refs/tags/${{ inputs.version }}
           path: upstream
           persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
